@@ -116,7 +116,7 @@ public class CPUSchedulingSimulator {
         completedProcesses.incrementAndGet();
         System.out.println("Process " + process.pid + " completed at time " + process.terminatedTime);
     }
-
+    // adds animations
     public static void addAnimationManager(Process process, String schedulingType) {
         SwingUtilities.invokeLater(() -> {
             JLabel animationLabel;
@@ -145,7 +145,7 @@ public class CPUSchedulingSimulator {
             animationLabel.setVisible(true);
         });
     }
-
+  //updates the process
     public static void updateProcess(Process updatedProcess) {
         synchronized (processes) {
             for (int i = 0; i < processes.size(); i++) {
@@ -156,22 +156,22 @@ public class CPUSchedulingSimulator {
             }
         }
     }
-
+  //updates table
     private static void updateTable() {
         SwingUtilities.invokeLater(() -> MainFrame.updateProcessTable(CPUSchedulingSimulator.processes));
     }
-
+  // for pausing simuklation
     public static void pauseSimulation() {
         isPaused.set(true);
     }
-
+  // for resuming simulation
     public static void resumeSimulation() {
         isPaused.set(false);
         synchronized (isPaused) {
             isPaused.notifyAll();
         }
     }
-
+  //stops the simulation
     public static void stopSimulation() {
         if (timerTask != null) {
             timerTask.cancel();
@@ -192,7 +192,7 @@ public class CPUSchedulingSimulator {
         }
     }
 
-
+ //reset to start a new simulation
     public static void reset() {
         clearAnimations();
         panel.removeAll();
