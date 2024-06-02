@@ -14,7 +14,7 @@ import javax.swing.*;
  * @author admin
  */
 public class BatchAnimationManager extends JLabel {
-     private static int assignedCPU;
+     private int assignedCPU;
      public int initialX = 230;
      public int initialY = 665;
     Font font = new Font("SansSerif", Font.BOLD, 10);
@@ -27,6 +27,7 @@ public class BatchAnimationManager extends JLabel {
         setLocation(xlocation, initialY);
         setVerticalAlignment(SwingConstants.CENTER);
         setFont(font);
+
     }
 
 
@@ -37,6 +38,8 @@ public class BatchAnimationManager extends JLabel {
      setSize(25 , 20);
      setLocation(xlocation, initialY);
      this.assignedCPU = CPU;
+     setVerticalAlignment(SwingConstants.CENTER);
+     setFont(font);
     }
     
     
