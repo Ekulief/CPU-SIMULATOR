@@ -48,6 +48,7 @@ public class CPUSchedulingSimulator {
                         MainFrame.avgWait.setText("" + avgWait);
                     });
                     stopSimulation();
+                    clearAnimations();
                 }
                 if (!isPaused.get() && simulationRunning) {
                     SystemTimer.incrementTime(1);
@@ -114,6 +115,7 @@ public class CPUSchedulingSimulator {
         turnSum += process.turnaroundTime;
         waitSum += process.waitingTime;
         completedProcesses.incrementAndGet();
+
         System.out.println("Process " + process.pid + " completed at time " + process.terminatedTime);
     }
     // adds animations
