@@ -14,7 +14,7 @@ public class Processor implements Runnable {
     private volatile boolean isBusy = false;
     private ReentrantLock lock = new ReentrantLock();
     private static final int MAX_SHIFT_X = 230;
-    private volatile boolean running = true; // Add a flag to control the execution loop
+    private volatile boolean running = true;
 
     public Processor(int cpuId, JPanel panel) {
         this.cpuId = cpuId;
@@ -23,18 +23,19 @@ public class Processor implements Runnable {
 
     @Override
     public void run() {
-        while (running && CPUSchedulingSimulator.simulationRunning && CPUSchedulingSimulator.completedProcesses.get() < CPUSchedulingSimulator.processes.size()) {
+        while (running && CPUSchedulingSimulator.simulationRunning &&
+                CPUSchedulingSimulator.completedProcesses.get() < CPUSchedulingSimulator.processes.size()) {
             synchronized (CPUSchedulingSimulator.isPaused) {
                 while (CPUSchedulingSimulator.isPaused.get()) {
                     try {
                         CPUSchedulingSimulator.isPaused.wait();
                     } catch (InterruptedException e) {
-                        // Handle InterruptedException: Log the interruption and exit the thread
-                        System.out.println("Thread interrupted while waiting: " + e.getMessage());
+                        System.out.println("Thread interrupted while sleeping: " + e.getMessage());
                         return; // Exit the thread
                     }
                 }
             }
+
             boolean processExecuted = false;
             processExecuted = executeProcessWithAffinity(QueueManager.mainQueue);
 
@@ -43,18 +44,18 @@ public class Processor implements Runnable {
                     System.out.println("CPU " + cpuId + " is idle at time " + SystemTimer.getCurrentTime());
                     Thread.sleep(1000);
                 } catch (InterruptedException e) {
-                    // Handle InterruptedException: Log the interruption and exit the thread
-                    System.out.println("Thread interrupted while sleeping: " + e.getMessage());
+                    System.out.println("Thread interrupted while waiting: " + e.getMessage());
                     return; // Exit the thread
                 }
             }
         }
     }
 
-
     private boolean executeProcessWithAffinity(ConcurrentLinkedQueue<Process> queue) {
         Process process = queue.poll();
+
         if (process != null) {
+
             Processor preferredProcessor = CPUSchedulingSimulator.processorsList.get(process.preferredCPU() - 1);
             if (preferredProcessor.lock.tryLock()) {
                 try {
@@ -97,7 +98,9 @@ public class Processor implements Runnable {
         synchronized (process) {
             SwingUtilities.invokeLater(() -> {
                 JLabel animationLabel = getAnimationLabel(process.pid);
-                removeAnimationLabel(animationLabel);
+                if (animationLabel != null) {
+                    removeAnimationLabel(animationLabel);
+                }
             });
 
             int executionTime = process.classification.equals("Realtime") ? Math.min(timeQuantum, process.remainingTime) : process.remainingTime;
@@ -110,12 +113,11 @@ public class Processor implements Runnable {
                         try {
                             CPUSchedulingSimulator.isPaused.wait();
                         } catch (InterruptedException e) {
-
-                            return false; // Exit the method if interrupted
+                            return false;
                         }
                     }
                 }
-                isBusy = true;
+                this.isBusy = true;
                 process.remainingTime--;
                 executionTime--;
                 process.turnaroundTime = SystemTimer.getCurrentTime() - process.arrivalTime;
@@ -127,7 +129,6 @@ public class Processor implements Runnable {
                 try {
                     Thread.sleep(1000);
                 } catch (InterruptedException e) {
-
                     return false; // Exit the method if interrupted
                 }
             }
@@ -142,38 +143,25 @@ public class Processor implements Runnable {
                     addGanttChartPanel(process);
                     proceedToTermination(process);
                 });
+
                 System.out.println("CPU " + cpuId + " completed process " + process.pid + " (" + process.classification + ") at time " + SystemTimer.getCurrentTime());
             } else if (process.classification.equals("Realtime")) {
-                updateGlobalProcessList(process);
 
-                if (process.remainingTime > 0) {
+
+
                     QueueManager.mainQueue.add(process);
-                } else {
                     SwingUtilities.invokeLater(() -> {
-                        JLabel animationLabel = getAnimationLabel(process.pid);
-                        removeAnimationLabel(animationLabel);
+                        proceedToTermination(process);
+                        if (process.remainingTime > timeQuantum) {
+                            CPUSchedulingSimulator.addAnimationManager(process, "RR");
+                        }
                     });
-                }
-
-                SwingUtilities.invokeLater(() -> {
-                    JLabel animationLabel = getAnimationLabel(process.pid);
-                    removeAnimationLabel(animationLabel);
-
-                    if (process.remainingTime > timeQuantum) {
-                        CPUSchedulingSimulator.addAnimationManager(process, "RR");
-                        CPUSchedulingSimulator.RRxlocation -= 30;
-                    }
-                    proceedToTermination(process);
-                });
 
                 System.out.println("CPU " + cpuId + " executed process " + process.pid + " for " + timeQuantum + " units (" + process.classification + ") at time " + SystemTimer.getCurrentTime());
-            } else {
-                QueueManager.mainQueue.add(process);
             }
             return true;
         }
     }
-
 
     private void addGanttChartPanel(Process process) {
         switch (cpuId) {
@@ -210,30 +198,47 @@ public class Processor implements Runnable {
     }
 
     private void addAnimation(Process process) {
+        Point location;
         switch (process.classification) {
             case "Realtime":
                 RRtoCPU = new RealTimeAnimationManager(230, process.pid, cpuId);
                 simulatorPanel.add(RRtoCPU);
                 RRtoCPU.proceedToCPU();
-                CPUSchedulingSimulator.RRxlocation += 30;
+                location = RRtoCPU.getLocation();
+                if (location.x < MAX_SHIFT_X) {
+                    CPUSchedulingSimulator.RRxlocation += 30;
+                }
+
                 break;
             case "System":
                 FCFStoCPU = new FCFSAnimationManager(230, process.pid, cpuId);
                 simulatorPanel.add(FCFStoCPU);
                 FCFStoCPU.proceedToCPU();
-                CPUSchedulingSimulator.FCFSxlocation += 30;
+                location = FCFStoCPU.getLocation();
+                if (location.x < MAX_SHIFT_X) {
+                    CPUSchedulingSimulator.FCFSxlocation += 30;
+                }
+
                 break;
             case "Interactive":
                 NPPStoCPU = new InteractiveAnimationManager(230, process.pid, cpuId);
                 simulatorPanel.add(NPPStoCPU);
                 NPPStoCPU.proceedToCPU();
-                CPUSchedulingSimulator.NPPSxlocation += 30;
+                location = NPPStoCPU.getLocation();
+                if (location.x < MAX_SHIFT_X) {
+                    CPUSchedulingSimulator.NPPSxlocation += 30;
+                }
+
                 break;
             case "Batch":
                 SJFtoCPU = new BatchAnimationManager(230, process.pid, cpuId);
                 simulatorPanel.add(SJFtoCPU);
                 SJFtoCPU.proceedToCPU();
-                CPUSchedulingSimulator.SJFxlocation += 30;
+                location = SJFtoCPU.getLocation();
+                if (location.x < MAX_SHIFT_X) {
+                    CPUSchedulingSimulator.SJFxlocation += 30;
+                }
+
                 break;
         }
     }
@@ -282,3 +287,4 @@ public class Processor implements Runnable {
         running = false;
     }
 }
+

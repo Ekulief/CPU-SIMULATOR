@@ -1,4 +1,6 @@
 
+import com.sun.tools.javac.Main;
+
 import java.awt.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -263,6 +265,7 @@ public class BatchAnimationManager extends JLabel {
                     try {
                         Thread.sleep(300);
                         setVisible(false);
+                        MainFrame.simulatorPanel.remove(BatchAnimationManager.this);
                     } catch (InterruptedException ex) {
                         Logger.getLogger(RealTimeAnimationManager.class.getName()).log(Level.SEVERE, null, ex);
                         return;
@@ -299,6 +302,7 @@ public class BatchAnimationManager extends JLabel {
                     try {
                         Thread.sleep(300);
                         setVisible(false);
+                        MainFrame.simulatorPanel.remove(BatchAnimationManager.this);
                     } catch (InterruptedException ex) {
                         Logger.getLogger(RealTimeAnimationManager.class.getName()).log(Level.SEVERE, null, ex);
                         return;
@@ -336,6 +340,7 @@ public class BatchAnimationManager extends JLabel {
                     try {
                         Thread.sleep(300);
                         setVisible(false);
+                        MainFrame.simulatorPanel.remove(BatchAnimationManager.this);
                     } catch (InterruptedException ex) {
                         Logger.getLogger(RealTimeAnimationManager.class.getName()).log(Level.SEVERE, null, ex);
                         return;
@@ -374,6 +379,7 @@ public class BatchAnimationManager extends JLabel {
                     try {
                         Thread.sleep(300);
                         setVisible(false);
+                        MainFrame.simulatorPanel.remove(BatchAnimationManager.this);
                     } catch (InterruptedException ex) {
                         Logger.getLogger(RealTimeAnimationManager.class.getName()).log(Level.SEVERE, null, ex);
                         return;

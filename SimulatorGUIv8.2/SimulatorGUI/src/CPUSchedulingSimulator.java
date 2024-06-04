@@ -6,6 +6,8 @@ import java.util.Timer;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
+
+
 public class CPUSchedulingSimulator {
     static List<Process> processes = new ArrayList<>();
     static AtomicInteger completedProcesses = new AtomicInteger(0);
@@ -36,6 +38,7 @@ public class CPUSchedulingSimulator {
                     System.out.println("Current time: " + SystemTimer.getCurrentTime());
                     updateTable();
                 });
+
                 if (completedProcesses.get() >= processes.size()) {
                     simulationRunning = false; // Stop the simulation
                     timer.cancel();
@@ -48,19 +51,22 @@ public class CPUSchedulingSimulator {
                         MainFrame.avgWait.setText("" + avgWait);
                     });
                     stopSimulation();
+                    clearAnimations();
                 }
+
                 if (!isPaused.get() && simulationRunning) {
                     SystemTimer.incrementTime(1);
                 }
 
+                // Classify processes into categories
                 Map<String, List<Process>> classifiedProcesses = new HashMap<>();
                 for (Process process : processes) {
-                    if (!classifiedProcesses.containsKey(process.classification)) {
-                        classifiedProcesses.put(process.classification, new ArrayList<>());
-                    }
-                    classifiedProcesses.get(process.classification).add(process);
+                    classifiedProcesses
+                            .computeIfAbsent(process.classification, k -> new ArrayList<>())
+                            .add(process);
                 }
 
+                // Process each classification
                 for (String classification : Arrays.asList("Realtime", "System", "Interactive", "Batch")) {
                     List<Process> classifiedQueue = classifiedProcesses.get(classification);
                     if (classifiedQueue != null) {
@@ -68,11 +74,14 @@ public class CPUSchedulingSimulator {
 
                         for (Process process : classifiedQueue) {
                             if (process.arrivalTime == SystemTimer.getCurrentTime() && process.remainingTime >= 0 && !isPaused.get()) {
-                                if (!QueueManager.mainQueue.contains(process)) {
-                                    QueueManager.mainQueue.add(process);
-                                    System.out.println("Process " + process.pid + " added to " + classification + " queue at time " + SystemTimer.getCurrentTime());
-                                    addAnimationManager(process, classification.equals("Realtime") ? "RR" : classification.equals("System") ? "FCFS" : classification.equals("Interactive") ? "NPPS" : "SJF");
-                                }
+
+                                    if (!QueueManager.mainQueue.contains(process)) {
+                                        QueueManager.mainQueue.add(process);
+                                        System.out.println("Process " + process.pid + " added to " + classification + " queue at time " + SystemTimer.getCurrentTime());
+                                        if(QueueManager.mainQueue.contains(process)){
+                                        addAnimationManager(process, classification.equals("Realtime") ? "RR" : classification.equals("System") ? "FCFS" : classification.equals("Interactive") ? "NPPS" : "SJF");}
+                                    }
+
                             }
                         }
                     }
@@ -114,9 +123,10 @@ public class CPUSchedulingSimulator {
         turnSum += process.turnaroundTime;
         waitSum += process.waitingTime;
         completedProcesses.incrementAndGet();
+
         System.out.println("Process " + process.pid + " completed at time " + process.terminatedTime);
     }
-    // adds animations
+
     public static void addAnimationManager(Process process, String schedulingType) {
         SwingUtilities.invokeLater(() -> {
             JLabel animationLabel;
@@ -145,7 +155,7 @@ public class CPUSchedulingSimulator {
             animationLabel.setVisible(true);
         });
     }
-  //updates the process
+
     public static void updateProcess(Process updatedProcess) {
         synchronized (processes) {
             for (int i = 0; i < processes.size(); i++) {
@@ -156,22 +166,22 @@ public class CPUSchedulingSimulator {
             }
         }
     }
-  //updates table
+
     private static void updateTable() {
         SwingUtilities.invokeLater(() -> MainFrame.updateProcessTable(CPUSchedulingSimulator.processes));
     }
-  // for pausing simuklation
+
     public static void pauseSimulation() {
         isPaused.set(true);
     }
-  // for resuming simulation
+
     public static void resumeSimulation() {
         isPaused.set(false);
         synchronized (isPaused) {
             isPaused.notifyAll();
         }
     }
-  //stops the simulation
+
     public static void stopSimulation() {
         if (timerTask != null) {
             timerTask.cancel();
@@ -185,14 +195,13 @@ public class CPUSchedulingSimulator {
             processor.stopProcessing();
         }
     }
+
     public static void interruptProcessorThreads() {
         for (Thread processorThread : threadList) {
             processorThread.interrupt(); // Interrupt each processor thread
-
         }
     }
 
- //reset to start a new simulation
     public static void reset() {
         clearAnimations();
         panel.removeAll();
@@ -235,8 +244,6 @@ public class CPUSchedulingSimulator {
         MainFrame.avgTurn.setText("Average Turnaround Time: 0");
         MainFrame.avgWait.setText("Average Waiting Time: 0");
 
-
-
         timer = new Timer();
         timerTask = null;
     }
@@ -258,5 +265,4 @@ public class CPUSchedulingSimulator {
         NPPSxlocation = 230;
         SJFxlocation = 230;
     }
-
 }
