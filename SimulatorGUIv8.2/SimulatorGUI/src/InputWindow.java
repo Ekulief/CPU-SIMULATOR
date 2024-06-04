@@ -24,6 +24,7 @@ public class InputWindow extends javax.swing.JFrame {
      * Creates new form InputWindow
      */
     public InputWindow() {
+
         initComponents();
         setLocationRelativeTo(null);
         setTitle("Process Count");
@@ -31,6 +32,8 @@ public class InputWindow extends javax.swing.JFrame {
         tableModel = (DefaultTableModel) introTable.getModel();
         processes.clear();
         processLabel.setText("Process Number: " + currentProcess);
+
+
     }
     
     

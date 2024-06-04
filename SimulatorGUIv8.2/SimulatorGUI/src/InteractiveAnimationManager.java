@@ -310,7 +310,7 @@ public class InteractiveAnimationManager extends JLabel {
                 try {
              Thread.sleep(300);
                         setVisible(false);
-                    MainFrame.simulatorPanel.remove(InteractiveAnimationManager.this);
+
 
                 } catch (InterruptedException ex) {
                     Logger.getLogger(RealTimeAnimationManager.class.getName()).log(Level.SEVERE, null, ex);
@@ -348,7 +348,7 @@ public class InteractiveAnimationManager extends JLabel {
                 try {
              Thread.sleep(300);
                         setVisible(false);
-                    MainFrame.simulatorPanel.remove(InteractiveAnimationManager.this);
+
                 } catch (InterruptedException ex) {
                     Logger.getLogger(RealTimeAnimationManager.class.getName()).log(Level.SEVERE, null, ex);
                     return;
@@ -386,7 +386,7 @@ public class InteractiveAnimationManager extends JLabel {
                 try {
              Thread.sleep(300);
                         setVisible(false);
-                    MainFrame.simulatorPanel.remove(InteractiveAnimationManager.this);
+
                 } catch (InterruptedException ex) {
                     Logger.getLogger(RealTimeAnimationManager.class.getName()).log(Level.SEVERE, null, ex);
                     return;
@@ -425,7 +425,7 @@ public class InteractiveAnimationManager extends JLabel {
                 try {
              Thread.sleep(300);
                         setVisible(false);
-                    MainFrame.simulatorPanel.remove(InteractiveAnimationManager.this);
+
                 } catch (InterruptedException ex) {
                     Logger.getLogger(RealTimeAnimationManager.class.getName()).log(Level.SEVERE, null, ex);
                     return;
