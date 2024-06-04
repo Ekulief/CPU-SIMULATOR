@@ -1,4 +1,5 @@
 import java.awt.*;
+import java.util.ArrayList;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.locks.ReentrantLock;
 import javax.swing.*;
@@ -15,6 +16,11 @@ public class Processor implements Runnable {
     private ReentrantLock lock = new ReentrantLock();
     private static final int MAX_SHIFT_X = 230;
     private volatile boolean running = true;
+    private ArrayList<Process> cpu1 = new ArrayList<>();
+    private ArrayList<Process> cpu2 = new ArrayList<>();
+    private ArrayList<Process> cpu3 = new ArrayList<>();
+    private ArrayList<Process> cpu4 = new ArrayList<>();
+
 
     public Processor(int cpuId, JPanel panel) {
         this.cpuId = cpuId;
@@ -61,7 +67,7 @@ public class Processor implements Runnable {
                 try {
                     if (!preferredProcessor.isBusy) {
                         preferredProcessor.isBusy = true;
-                        shiftQueue(queue, process.classification);
+                        //shiftQueue(queue, process.classification);
                         return preferredProcessor.executeProcess(process);
                     }
                 } finally {
@@ -76,7 +82,7 @@ public class Processor implements Runnable {
                         try {
                             if (!otherProcessor.isBusy) {
                                 otherProcessor.isBusy = true;
-                                shiftQueue(queue, process.classification);
+                               // shiftQueue(queue, process.classification);
                                 return otherProcessor.executeProcess(process);
                             }
                         } finally {
@@ -147,15 +153,20 @@ public class Processor implements Runnable {
                 System.out.println("CPU " + cpuId + " completed process " + process.pid + " (" + process.classification + ") at time " + SystemTimer.getCurrentTime());
             } else if (process.classification.equals("Realtime")) {
 
-
-
+                process.setStatus("Waiting");
                     QueueManager.mainQueue.add(process);
+
+
                     SwingUtilities.invokeLater(() -> {
                         proceedToTermination(process);
-                        if (process.remainingTime > timeQuantum) {
+                        addGanttChartPanel(process);
+                        if (QueueManager.mainQueue.contains(process)) {
                             CPUSchedulingSimulator.addAnimationManager(process, "RR");
+
                         }
+
                     });
+
 
                 System.out.println("CPU " + cpuId + " executed process " + process.pid + " for " + timeQuantum + " units (" + process.classification + ") at time " + SystemTimer.getCurrentTime());
             }
@@ -166,17 +177,35 @@ public class Processor implements Runnable {
     private void addGanttChartPanel(Process process) {
         switch (cpuId) {
             case 1:
-                MainFrame.chartCPU1.add(new GanttChartPanel(process));
+                cpu1.add(process);
+                MainFrame.chartCPU1.removeAll();
+                MainFrame.chartCPU1.add(new GanttChartPanel(cpu1));
+                MainFrame.chartCPU1.revalidate();
+                MainFrame.chartCPU1.repaint();
                 break;
             case 2:
-                MainFrame.chartCPU2.add(new GanttChartPanel(process));
+                cpu2.add(process);
+                MainFrame.chartCPU2.removeAll();
+                MainFrame.chartCPU2.add(new GanttChartPanel(cpu2));
+                MainFrame.chartCPU2.revalidate();
+                MainFrame.chartCPU2.repaint();
                 break;
             case 3:
-                MainFrame.chartCPU3.add(new GanttChartPanel(process));
+                cpu3.add(process);
+                MainFrame.chartCPU3.removeAll();
+                MainFrame.chartCPU3.add(new GanttChartPanel(cpu3));
+                MainFrame.chartCPU3.revalidate();
+                MainFrame.chartCPU3.repaint();
                 break;
             case 4:
-                MainFrame.chartCPU4.add(new GanttChartPanel(process));
+                cpu4.add(process);
+                MainFrame.chartCPU4.removeAll();
+                MainFrame.chartCPU4.add(new GanttChartPanel(cpu4));
+                MainFrame.chartCPU4.revalidate();
+                MainFrame.chartCPU4.repaint();
                 break;
+            default:
+                throw new IllegalArgumentException("Invalid CPU ID");
         }
     }
 
@@ -198,46 +227,50 @@ public class Processor implements Runnable {
     }
 
     private void addAnimation(Process process) {
-        Point location;
+
         switch (process.classification) {
             case "Realtime":
                 RRtoCPU = new RealTimeAnimationManager(230, process.pid, cpuId);
                 simulatorPanel.add(RRtoCPU);
                 RRtoCPU.proceedToCPU();
-                location = RRtoCPU.getLocation();
-                if (location.x < MAX_SHIFT_X) {
-                    CPUSchedulingSimulator.RRxlocation += 30;
-                }
+                if(CPUSchedulingSimulator.RRxlocation < 230){
+                CPUSchedulingSimulator.RRxlocation += 30;}
+                shiftQueue(QueueManager.mainQueue);
+
+
 
                 break;
             case "System":
                 FCFStoCPU = new FCFSAnimationManager(230, process.pid, cpuId);
                 simulatorPanel.add(FCFStoCPU);
                 FCFStoCPU.proceedToCPU();
-                location = FCFStoCPU.getLocation();
-                if (location.x < MAX_SHIFT_X) {
-                    CPUSchedulingSimulator.FCFSxlocation += 30;
-                }
+                if(CPUSchedulingSimulator.FCFSxlocation < 230){
+                CPUSchedulingSimulator.FCFSxlocation += 30;}
+                shiftQueue(QueueManager.mainQueue);
+
+
 
                 break;
             case "Interactive":
                 NPPStoCPU = new InteractiveAnimationManager(230, process.pid, cpuId);
                 simulatorPanel.add(NPPStoCPU);
                 NPPStoCPU.proceedToCPU();
-                location = NPPStoCPU.getLocation();
-                if (location.x < MAX_SHIFT_X) {
+                if(CPUSchedulingSimulator.NPPSxlocation < 230) {
                     CPUSchedulingSimulator.NPPSxlocation += 30;
                 }
+                shiftQueue(QueueManager.mainQueue);
+
+
 
                 break;
             case "Batch":
                 SJFtoCPU = new BatchAnimationManager(230, process.pid, cpuId);
                 simulatorPanel.add(SJFtoCPU);
                 SJFtoCPU.proceedToCPU();
-                location = SJFtoCPU.getLocation();
-                if (location.x < MAX_SHIFT_X) {
-                    CPUSchedulingSimulator.SJFxlocation += 30;
-                }
+                if(CPUSchedulingSimulator.SJFxlocation < 230){
+                CPUSchedulingSimulator.SJFxlocation += 30;}
+                shiftQueue(QueueManager.mainQueue);
+
 
                 break;
         }
@@ -267,7 +300,7 @@ public class Processor implements Runnable {
         CPUSchedulingSimulator.updateProcess(process);
     }
 
-    private void shiftQueue(ConcurrentLinkedQueue<Process> queue, String classification) {
+    private void shiftQueue(ConcurrentLinkedQueue<Process> queue) {
         synchronized (simulatorPanel) {
             for (Process p : queue) {
                 JLabel label = getAnimationLabel(p.pid);
