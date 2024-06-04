@@ -19,6 +19,7 @@ class RealTimeAnimationManager extends JLabel {
     private int initialY = 370;
     Font font = new Font("SansSerif", Font.BOLD, 10);
 
+
      public RealTimeAnimationManager(int xlocation, int pID) {
 
          setBackground(new java.awt.Color(153,255,51));
@@ -267,6 +268,7 @@ class RealTimeAnimationManager extends JLabel {
                 try {
              Thread.sleep(300);
                         setVisible(false);
+                    MainFrame.simulatorPanel.remove(RealTimeAnimationManager.this);
 
                 } catch (InterruptedException ex) {
                     Logger.getLogger(RealTimeAnimationManager.class.getName()).log(Level.SEVERE, null, ex);
@@ -304,6 +306,7 @@ class RealTimeAnimationManager extends JLabel {
                 try {
              Thread.sleep(300);
                         setVisible(false);
+                    MainFrame.simulatorPanel.remove(RealTimeAnimationManager.this);
                 } catch (InterruptedException ex) {
                     Logger.getLogger(RealTimeAnimationManager.class.getName()).log(Level.SEVERE, null, ex);
                     return;
@@ -341,7 +344,7 @@ class RealTimeAnimationManager extends JLabel {
                 try {
              Thread.sleep(300);
                         setVisible(false);
-
+                    MainFrame.simulatorPanel.remove(RealTimeAnimationManager.this);
                 } catch (InterruptedException ex) {
                     Logger.getLogger(RealTimeAnimationManager.class.getName()).log(Level.SEVERE, null, ex);
                     return;
@@ -380,7 +383,7 @@ class RealTimeAnimationManager extends JLabel {
                 try {
              Thread.sleep(300);
                         setVisible(false);
-
+                    MainFrame.simulatorPanel.remove(RealTimeAnimationManager.this);
                 } catch (InterruptedException ex) {
                     Logger.getLogger(RealTimeAnimationManager.class.getName()).log(Level.SEVERE, null, ex);
                     return;
