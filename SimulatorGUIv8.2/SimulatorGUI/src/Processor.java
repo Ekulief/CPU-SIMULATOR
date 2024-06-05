@@ -13,7 +13,7 @@ public class Processor implements Runnable {
     private BatchAnimationManager SJFtoCPU;
     private InteractiveAnimationManager NPPStoCPU;
     private volatile boolean isBusy = false;
-    private ReentrantLock lock = new ReentrantLock();
+    public ReentrantLock lock = new ReentrantLock();
     private static final int MAX_SHIFT_X = 230;
     private volatile boolean running = true;
     private ArrayList<Process> cpu1 = new ArrayList<>();
@@ -153,7 +153,7 @@ public class Processor implements Runnable {
                     proceedToTermination(process);
                 });
 
-                System.out.println("CPU " + cpuId + " completed process " + process.pid + " (" + process.classification + ") at time " + SystemTimer.getCurrentTime());
+                System.out.println("CPU " + cpuId + " completed process " g+ process.pid + " (" + process.classification + ") at time " + SystemTimer.getCurrentTime());
             } else if (process.classification.equals("Realtime")) {
 
                 process.setStatus("Waiting");
@@ -163,7 +163,7 @@ public class Processor implements Runnable {
                     SwingUtilities.invokeLater(() -> {
                         proceedToTermination(process);
                         addGanttChartPanel(process);
-                        if (QueueManager.mainQueue.contains(process)) {
+                        if (QueueManager.mainQueue.contains(process) && process.remainingTime > 0) {
                             CPUSchedulingSimulator.addAnimationManager(process, "RR");
 
                         }
