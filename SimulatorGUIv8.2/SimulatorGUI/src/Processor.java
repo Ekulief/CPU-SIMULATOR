@@ -155,21 +155,22 @@ public class Processor implements Runnable {
 
                 System.out.println("CPU " + cpuId + " completed process " + process.pid + " (" + process.classification + ") at time " + SystemTimer.getCurrentTime());
             } else if (process.classification.equals("Realtime")) {
-
-                process.setStatus("Waiting");
+                if (!QueueManager.mainQueue.contains(process)) {
+                    process.setStatus("Waiting");
                     QueueManager.mainQueue.add(process);
 
 
                     SwingUtilities.invokeLater(() -> {
                         proceedToTermination(process);
                         addGanttChartPanel(process);
-                        if (QueueManager.mainQueue.contains(process) && process.remainingTime > 0) {
+                        if (QueueManager.mainQueue.contains(process)) {
                             CPUSchedulingSimulator.addAnimationManager(process, "RR");
 
                         }
 
-                    });
 
+                    });
+                }
 
                 System.out.println("CPU " + cpuId + " executed process " + process.pid + " for " + timeQuantum + " units (" + process.classification + ") at time " + SystemTimer.getCurrentTime());
             }
