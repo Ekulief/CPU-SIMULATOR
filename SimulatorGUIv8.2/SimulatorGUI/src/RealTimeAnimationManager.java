@@ -1,13 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-
-/**
- *
- * @author admin
- */
-
 import java.awt.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -20,27 +10,28 @@ class RealTimeAnimationManager extends JLabel {
     Font font = new Font("SansSerif", Font.BOLD, 10);
 
 
-     public RealTimeAnimationManager(int xlocation, int pID) {
+    public RealTimeAnimationManager(int xlocation, int pID) {
 
-         setBackground(new java.awt.Color(153,255,51));
-         setOpaque(true);
-         setText("P" + pID);
-         setSize(25 , 20);
-         setLocation(xlocation, initialY);
+        setBackground(new java.awt.Color(138,255,156));
+        setOpaque(true);
+        setText("P" + pID);
+        setSize(25 , 20);
+        setLocation(xlocation, initialY);
 
 
-     }
+    }
     public RealTimeAnimationManager(int xlocation, int pID, int CPU) {
 
-     setBackground(new java.awt.Color(153,255,51));
-     setOpaque(true);
-     setText("P" + pID);
-     setSize(25 , 20);
-     setLocation(xlocation, initialY);
-     this.assignedCPU = CPU;
+        setBackground(new java.awt.Color(138,255,156));
+        setOpaque(true);
+        setText("P" + pID);
+        setSize(25 , 20);
+        setLocation(xlocation, initialY);
+        this.assignedCPU = CPU;
         setVerticalAlignment(SwingConstants.CENTER);
         setFont(font);
     }
+
 
 
 

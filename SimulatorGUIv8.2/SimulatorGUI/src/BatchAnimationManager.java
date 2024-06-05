@@ -1,4 +1,3 @@
-
 import com.sun.tools.javac.Main;
 
 import java.awt.*;
@@ -16,13 +15,13 @@ import javax.swing.*;
  * @author admin
  */
 public class BatchAnimationManager extends JLabel {
-     private int assignedCPU;
-     public int initialX = 230;
-     public int initialY = 665;
+    private int assignedCPU;
+    public int initialX = 230;
+    public int initialY = 665;
     Font font = new Font("SansSerif", Font.BOLD, 10);
 
     public BatchAnimationManager(int xlocation, int pID) {
-        setBackground(new java.awt.Color(255, 0, 102));
+        setBackground(new java.awt.Color(145,170,255));
         setOpaque(true);
         setText("P" + pID);
         setSize(25 , 20);
@@ -34,18 +33,18 @@ public class BatchAnimationManager extends JLabel {
 
 
     public BatchAnimationManager(int xlocation, int pID, int CPU) {
-     setBackground(new java.awt.Color(255, 0, 102));
-     setOpaque(true);
-     setText("P" + pID);
-     setSize(25 , 20);
-     setLocation(xlocation, initialY);
-     this.assignedCPU = CPU;
-     setVerticalAlignment(SwingConstants.CENTER);
-     setFont(font);
+        setBackground(new java.awt.Color(145,170,255));
+        setOpaque(true);
+        setText("P" + pID);
+        setSize(25 , 20);
+        setLocation(xlocation, initialY);
+        this.assignedCPU = CPU;
+        setVerticalAlignment(SwingConstants.CENTER);
+        setFont(font);
     }
-    
-    
-     public void proceedToCPU() {
+
+
+    public void proceedToCPU() {
         Thread animation = new Thread(new Runnable() {
             @Override
             public void run() {

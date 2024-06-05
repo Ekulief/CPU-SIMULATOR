@@ -43,6 +43,7 @@ public class CPUSchedulingSimulator {
                     simulationRunning = false; // Stop the simulation
                     timer.cancel();
                     System.out.println("All processes have been completed. Ending simulation...");
+
                     SwingUtilities.invokeLater(() -> {
                         JOptionPane.showMessageDialog(null, "Simulation Complete", "Simulation Finished", JOptionPane.INFORMATION_MESSAGE);
                         double avgTurn = turnSum / processes.size();
@@ -51,7 +52,7 @@ public class CPUSchedulingSimulator {
                         MainFrame.avgWait.setText("" + avgWait);
                     });
                     stopSimulation();
-                    clearAnimations();
+
                 }
 
                 if (!isPaused.get() && simulationRunning) {
