@@ -9,9 +9,9 @@ public class Processor implements Runnable {
     private int timeQuantum = MainFrame.timeQuantum;
     private JPanel simulatorPanel;
     private RealTimeAnimationManager RRtoCPU;
-    private FCFSAnimationManager FCFStoCPU;
+    private RealTimeAnimationManager FCFStoCPU;
     private BatchAnimationManager SJFtoCPU;
-    private InteractiveAnimationManager NPPStoCPU;
+    private RealTimeAnimationManager NPPStoCPU;
     private volatile boolean isBusy = false;
     private ReentrantLock lock = new ReentrantLock();
     private static final int MAX_SHIFT_X = 230;
@@ -244,7 +244,7 @@ public class Processor implements Runnable {
 
                 break;
             case "System":
-                FCFStoCPU = new FCFSAnimationManager(230, process.pid, cpuId);
+                FCFStoCPU = new RealTimeAnimationManager(230, process.pid, cpuId);
                 simulatorPanel.add(FCFStoCPU);
                 FCFStoCPU.proceedToCPU();
                 if(CPUSchedulingSimulator.FCFSxlocation < 230){
@@ -255,7 +255,7 @@ public class Processor implements Runnable {
 
                 break;
             case "Interactive":
-                NPPStoCPU = new InteractiveAnimationManager(230, process.pid, cpuId);
+                NPPStoCPU = new RealTimeAnimationManager(230, process.pid, cpuId);
                 simulatorPanel.add(NPPStoCPU);
                 NPPStoCPU.proceedToCPU();
                 if(CPUSchedulingSimulator.NPPSxlocation < 230) {

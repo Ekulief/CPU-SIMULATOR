@@ -15,8 +15,8 @@ public class GanttChartPanel extends JPanel {
         setLayout(new BorderLayout());
 
         JPanel panel = new JPanel() {
-            private final int RECT_HEIGHT = 20;
-            private final int MAX_WIDTH = 300; // Maximum width constraint for the chart
+            private final int RECT_HEIGHT = 40;
+            private final int MAX_WIDTH = 350; // Maximum width constraint for the chart
 
             @Override
             protected void paintComponent(Graphics g) {
@@ -77,6 +77,8 @@ public class GanttChartPanel extends JPanel {
 
         panel.setLayout(new FlowLayout(FlowLayout.LEFT)); // Align content to the top left
         JScrollPane scrollPane = new JScrollPane(panel);
+        scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_NEVER);
+
         scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
         scrollPane.setPreferredSize(new Dimension(600, 70)); // Adjusted scroll pane size
         add(scrollPane, BorderLayout.CENTER);

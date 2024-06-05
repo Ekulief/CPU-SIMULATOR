@@ -2,12 +2,8 @@
 
 
 import java.awt.*;
-import java.awt.event.WindowEvent;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
-import javax.swing.*;
-import javax.swing.border.Border;
 import javax.swing.table.DefaultTableModel;
 
 
@@ -22,13 +18,14 @@ import javax.swing.table.DefaultTableModel;
  */
 public class MainFrame extends javax.swing.JFrame {
     public static int timeQuantum = 0;
+
     private static DefaultTableModel tableModel;
     private List<Process> processes;
     Graphics diagram;
     RealTimeAnimationManager RRtoCPU;
-    FCFSAnimationManager FCFStoCPU;
+    RealTimeAnimationManager FCFStoCPU;
     BatchAnimationManager SJFtoCPU;
-    InteractiveAnimationManager NPPStoCPU;
+    RealTimeAnimationManager NPPStoCPU;
 
     CPUSchedulingSimulator simulator;
     
@@ -110,8 +107,6 @@ public class MainFrame extends javax.swing.JFrame {
         processTable = new javax.swing.JTable();
         btnStop = new javax.swing.JButton();
         btnPlay = new javax.swing.JButton();
-        timerPanel = new javax.swing.JPanel();
-        timerLabel = new javax.swing.JLabel();
         chartCPU1 = new javax.swing.JPanel();
         jLabel7 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
@@ -152,6 +147,7 @@ public class MainFrame extends javax.swing.JFrame {
         jLayeredPane11 = new javax.swing.JLayeredPane();
         jLayeredPane16 = new javax.swing.JLayeredPane();
         jLayeredPane17 = new javax.swing.JLayeredPane();
+        timerLabel = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("CPU Simulator");
@@ -218,27 +214,6 @@ public class MainFrame extends javax.swing.JFrame {
             }
         });
 
-        timerPanel.setBackground(new java.awt.Color(255, 51, 51));
-        timerPanel.setAlignmentX(0.0F);
-        timerPanel.setAlignmentY(0.0F);
-
-        timerLabel.setFont(new java.awt.Font("Yu Gothic UI Semibold", 0, 24)); // NOI18N
-        timerLabel.setText("Time: 0");
-
-        javax.swing.GroupLayout timerPanelLayout = new javax.swing.GroupLayout(timerPanel);
-        timerPanel.setLayout(timerPanelLayout);
-        timerPanelLayout.setHorizontalGroup(
-            timerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(timerPanelLayout.createSequentialGroup()
-                .addGap(15, 15, 15)
-                .addComponent(timerLabel)
-                .addContainerGap(17, Short.MAX_VALUE))
-        );
-        timerPanelLayout.setVerticalGroup(
-            timerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(timerLabel)
-        );
-
         javax.swing.GroupLayout tablePanelLayout = new javax.swing.GroupLayout(tablePanel);
         tablePanel.setLayout(tablePanelLayout);
         tablePanelLayout.setHorizontalGroup(
@@ -246,8 +221,6 @@ public class MainFrame extends javax.swing.JFrame {
             .addGroup(tablePanelLayout.createSequentialGroup()
                 .addGap(12, 12, 12)
                 .addComponent(btnStop, javax.swing.GroupLayout.PREFERRED_SIZE, 177, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(307, 307, 307)
-                .addComponent(timerPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnPlay, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
@@ -259,14 +232,10 @@ public class MainFrame extends javax.swing.JFrame {
             tablePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(tablePanelLayout.createSequentialGroup()
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 189, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(tablePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(tablePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(btnStop, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnPlay, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(tablePanelLayout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(timerPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(btnPlay, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnStop, javax.swing.GroupLayout.DEFAULT_SIZE, 49, Short.MAX_VALUE))
                 .addContainerGap())
         );
 
@@ -289,7 +258,7 @@ public class MainFrame extends javax.swing.JFrame {
         chartCPU1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
         simulatorPanel.add(chartCPU1);
-        chartCPU1.setBounds(820, 310, 620, 90);
+        chartCPU1.setBounds(820, 280, 620, 100);
 
         jLabel7.setText("---------------------------");
         simulatorPanel.add(jLabel7);
@@ -350,7 +319,7 @@ public class MainFrame extends javax.swing.JFrame {
                 .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(timeQuantumLabel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 26, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 23, Short.MAX_VALUE)
                 .addComponent(jLabel10)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -360,7 +329,7 @@ public class MainFrame extends javax.swing.JFrame {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel12)
                     .addComponent(avgWait))
-                .addGap(43, 43, 43))
+                .addGap(46, 46, 46))
         );
 
         simulatorPanel.add(jPanel2);
@@ -373,7 +342,7 @@ public class MainFrame extends javax.swing.JFrame {
             }
         });
         simulatorPanel.add(jButton1);
-        jButton1.setBounds(1200, 760, 211, 23);
+        jButton1.setBounds(1210, 700, 220, 40);
 
         chartCPU2.setBorder(javax.swing.BorderFactory.createTitledBorder("CPU 2"));
         chartCPU2.setAlignmentX(0.0F);
@@ -381,11 +350,13 @@ public class MainFrame extends javax.swing.JFrame {
         chartCPU2.setAutoscrolls(true);
         chartCPU2.setOpaque(false);
 
-// Set a simpler layout manager, e.g., FlowLayout
+
+
+        // Set a simpler layout manager, e.g., FlowLayout
         chartCPU2.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
         simulatorPanel.add(chartCPU2);
-        chartCPU2.setBounds(820, 430, 620, 100);
+        chartCPU2.setBounds(820, 390, 620, 100);
 
         chartCPU3.setBorder(javax.swing.BorderFactory.createTitledBorder("CPU 3"));
         chartCPU3.setAlignmentX(0.0F);
@@ -397,7 +368,7 @@ public class MainFrame extends javax.swing.JFrame {
         chartCPU3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
         simulatorPanel.add(chartCPU3);
-        chartCPU3.setBounds(820, 530, 620, 100);
+        chartCPU3.setBounds(820, 490, 620, 100);
 
 
         chartCPU4.setBorder(javax.swing.BorderFactory.createTitledBorder("CPU 4"));
@@ -410,7 +381,8 @@ public class MainFrame extends javax.swing.JFrame {
         chartCPU4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
         simulatorPanel.add(chartCPU4);
-        chartCPU4.setBounds(820, 630, 620, 100);
+        chartCPU4.setBounds(820, 590, 620, 100);
+
 
         RRqueue.setBorder(javax.swing.BorderFactory.createTitledBorder("Realtime Queue"));
         RRqueue.setFocusable(false);
@@ -746,7 +718,7 @@ public class MainFrame extends javax.swing.JFrame {
         terminationBox.setLayout(terminationBoxLayout);
         terminationBoxLayout.setHorizontalGroup(
             terminationBoxLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 70, Short.MAX_VALUE)
+            .addGap(0, 90, Short.MAX_VALUE)
         );
         terminationBoxLayout.setVerticalGroup(
             terminationBoxLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -754,7 +726,7 @@ public class MainFrame extends javax.swing.JFrame {
         );
 
         simulatorPanel.add(terminationBox);
-        terminationBox.setBounds(690, 490, 80, 50);
+        terminationBox.setBounds(690, 490, 100, 50);
 
         jLayeredPane3.setBackground(new java.awt.Color(0, 0, 0));
         jLayeredPane3.setOpaque(true);
@@ -858,6 +830,11 @@ public class MainFrame extends javax.swing.JFrame {
         simulatorPanel.add(jLayeredPane17);
         jLayeredPane17.setBounds(630, 520, 63, 1);
 
+        timerLabel.setFont(new java.awt.Font("Yu Gothic UI Semibold", 0, 36)); // NOI18N
+        timerLabel.setText("Time: 0");
+        simulatorPanel.add(timerLabel);
+        timerLabel.setBounds(480, 270, 160, 60);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -866,7 +843,7 @@ public class MainFrame extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(simulatorPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 891, Short.MAX_VALUE)
+            .addComponent(simulatorPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 810, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
@@ -970,7 +947,6 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
-    public static javax.swing.JLabel timerLabel;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel7;
@@ -993,12 +969,12 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JLayeredPane jLayeredPane9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JTable processTable;
+    public static javax.swing.JTable processTable;
     public static javax.swing.JPanel simulatorPanel;
     private javax.swing.JPanel tablePanel;
     private javax.swing.JLayeredPane terminationBox;
     private javax.swing.JLabel timeQuantumLabel;
-    private javax.swing.JPanel timerPanel;
+    public static javax.swing.JLabel timerLabel;
     // End of variables declaration//GEN-END:variables
    
     

@@ -1,4 +1,3 @@
-
 import java.awt.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -14,12 +13,12 @@ import javax.swing.*;
  * @author admin
  */
 public class InteractiveAnimationManager extends JLabel {
-     private int assignedCPU;
-     public int initialX = 230;
-     public int initialY = 561;
+    private int assignedCPU;
+    public int initialX = 230;
+    public int initialY = 561;
     Font font = new Font("SansSerif", Font.BOLD, 10);
     public InteractiveAnimationManager(int xlocation, int pID) {
-        setBackground(new java.awt.Color(230, 0, 102));
+        setBackground(new java.awt.Color(122,251,255));
         setOpaque(true);
         setText("P" + pID);
         setSize(25, 20);
@@ -29,24 +28,18 @@ public class InteractiveAnimationManager extends JLabel {
 
 
     public InteractiveAnimationManager(int xlocation, int pID, int CPU) {
-     setBackground(new java.awt.Color(230, 0, 102));
-     setOpaque(true);
-     setText("P" + pID);
-     setSize(25 , 20);
-     setLocation(xlocation, initialY);
-     this.assignedCPU = CPU;
+        setBackground(new java.awt.Color(122,251,255));
+        setOpaque(true);
+        setText("P" + pID);
+        setSize(25 , 20);
+        setLocation(xlocation, initialY);
+        this.assignedCPU = CPU;
         setVerticalAlignment(SwingConstants.CENTER);
     }
-    
-    
-    
-    
-    
-    
-    
-    
-    
-  public void proceedToCPU() {
+
+
+
+    public void proceedToCPU() {
         Thread animation = new Thread(new Runnable() {
             @Override
             public void run() {

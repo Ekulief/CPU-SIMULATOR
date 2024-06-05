@@ -14,13 +14,13 @@ import javax.swing.*;
  * @author admin
  */
 public class FCFSAnimationManager extends JLabel {
-     private int assignedCPU;
-     public int initialX = 230;
-     public int initialY = 460;
+    private int assignedCPU;
+    public int initialX = 230;
+    public int initialY = 460;
     Font font = new Font("SansSerif", Font.BOLD, 10);
 
     public FCFSAnimationManager(int xlocation, int pID) {
-        setBackground(new java.awt.Color(153,255,51));
+        setBackground(new java.awt.Color(255,128,197));
         setOpaque(true);
         setText("P" + pID);
         setSize(25 , 20);
@@ -28,16 +28,18 @@ public class FCFSAnimationManager extends JLabel {
 
     }
     public FCFSAnimationManager(int xlocation, int pID, int CPU) {
-     setBackground(new java.awt.Color(153,255,51));
-     setOpaque(true);
-     setText("P" + pID);
-     setSize(25 , 20);
-     setLocation(xlocation, initialY);
-     this.assignedCPU = CPU;
-     setVerticalAlignment(SwingConstants.CENTER);
-     setFont(font);
+        setBackground(new java.awt.Color(255,128,197));
+        setOpaque(true);
+        setText("P" + pID);
+        setSize(25 , 20);
+        setLocation(xlocation, initialY);
+        this.assignedCPU = CPU;
+        setVerticalAlignment(SwingConstants.CENTER);
+        setFont(font);
     }
-    
+
+
+
     public void proceedToCPU() {
         Thread animation = new Thread(new Runnable() {
             @Override
