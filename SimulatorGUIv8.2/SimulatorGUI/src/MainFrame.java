@@ -63,7 +63,7 @@ public class MainFrame extends javax.swing.JFrame {
         CPUSchedulingSimulator.processes = processes;
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         CPUSchedulingSimulator.completedProcesses.set(0);
-
+        btnStop.setEnabled(false);
         addProcesses();
   
     }

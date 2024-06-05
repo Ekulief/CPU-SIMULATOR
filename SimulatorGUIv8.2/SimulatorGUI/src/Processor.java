@@ -61,13 +61,14 @@ public class Processor implements Runnable {
         Process process = queue.poll();
 
         if (process != null) {
-
             Processor preferredProcessor = CPUSchedulingSimulator.processorsList.get(process.preferredCPU() - 1);
-            if (preferredProcessor.lock.tryLock()) {
+
+
+            if (!preferredProcessor.isBusy && preferredProcessor.lock.tryLock()) {
                 try {
                     if (!preferredProcessor.isBusy) {
                         preferredProcessor.isBusy = true;
-                        //shiftQueue(queue, process.classification);
+                        // shiftQueue(queue, process.classification);
                         return preferredProcessor.executeProcess(process);
                     }
                 } finally {
@@ -76,13 +77,14 @@ public class Processor implements Runnable {
                 }
             }
 
+
             for (Processor otherProcessor : CPUSchedulingSimulator.processorsList) {
-                if (otherProcessor.cpuId != cpuId) {
+                if (otherProcessor.cpuId != preferredProcessor.cpuId && !otherProcessor.isBusy) {
                     if (otherProcessor.lock.tryLock()) {
                         try {
                             if (!otherProcessor.isBusy) {
                                 otherProcessor.isBusy = true;
-                               // shiftQueue(queue, process.classification);
+                                // shiftQueue(queue, process.classification);
                                 return otherProcessor.executeProcess(process);
                             }
                         } finally {
@@ -92,6 +94,7 @@ public class Processor implements Runnable {
                     }
                 }
             }
+
 
             synchronized (queue) {
                 queue.add(process);
