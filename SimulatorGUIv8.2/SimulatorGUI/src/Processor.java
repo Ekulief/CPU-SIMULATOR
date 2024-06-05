@@ -153,7 +153,7 @@ public class Processor implements Runnable {
                     proceedToTermination(process);
                 });
 
-                System.out.println("CPU " + cpuId + " completed process " g+ process.pid + " (" + process.classification + ") at time " + SystemTimer.getCurrentTime());
+                System.out.println("CPU " + cpuId + " completed process " + process.pid + " (" + process.classification + ") at time " + SystemTimer.getCurrentTime());
             } else if (process.classification.equals("Realtime")) {
 
                 process.setStatus("Waiting");
