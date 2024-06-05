@@ -233,8 +233,7 @@ public class CPUSchedulingSimulator {
         synchronized (processes) {
             processes.clear();
         }
-
-        // Reset GUI components and locations
+            // Reset GUI components and locations
         RRxlocation = 230;
         FCFSxlocation = 230;
         NPPSxlocation = 230;
